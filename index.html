@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="WADIpAxaF0NAyDBt4f-1JyCZ5bzNtGC0gqCOlBphwSI" />
+<title>TechForge Global — Complete PC Builder, Tech Advisor &amp; 1981–2026+ Encyclopedia</title>
+<meta name="description" content="TechForge Global: Interactive 12-Part PC & Monitor Builder, Smart Tech AI Advisor, Prebuilt PC & 120Hz Phone Finder, and 1981–2026+ Tech Evolution Encyclopedia.">
+<style>
+  :root {
+    --bg: #070913;
+    --panel: rgba(15, 20, 36, 0.85);
+    --border: rgba(0, 240, 255, 0.22);
+    --cyan: #00f0ff;
+    --violet: #8b5cf6;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  .orb { position: fixed; border-radius: 50%; filter: blur(90px); z-index: -1; pointer-events: none; opacity: 0.35; animation: floatOrb 12s ease-in-out infinite alternate; }
+  .orb1 { width: 380px; height: 380px; background: var(--cyan); top: -80px; left: -80px; }
+  .orb2 { width: 420px; height: 420px; background: var(--violet); bottom: -100px; right: -80px; animation-delay: 4s; }
+  @keyframes floatOrb { from { transform: translate(0, 0); } to { transform: translate(35px, 25px); } }
+
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(7, 9, 19, 0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { font-size: 1.3rem; font-weight: 800; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
+  .brand span { color: var(--cyan); }
+  .badge { font-size: 0.72rem; background: rgba(0,240,255,0.12); color: var(--cyan); border: 1px solid var(--cyan); padding: 2px 8px; border-radius: 99px; }
+
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+  button, select, input {
+    background: rgba(20, 27, 48, 0.9);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  button:hover, select:hover { border-color: var(--cyan); box-shadow: 0 0 12px rgba(0,240,255,0.2); }
+  button.primary { background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #05070e; font-weight: 700; border: none; }
+  button.active-tab { background: rgba(0,240,255,0.18); border-color: var(--cyan); color: var(--cyan); font-weight: 700; }
+
+  .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; padding: 14px 16px 6px; }
+  .container { max-width: 1180px; margin: 0 auto; padding: 16px; }
+  .section { display: none; animation: fadeIn 0.25s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+  }
+  h1 { font-size: 1.85rem; margin-bottom: 6px; }
+  h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--cyan); }
+  h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  p.sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+
+  .part-row { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+  .part-row label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+  .part-row select { width: 100%; }
+
+  .stat-box { background: rgba(7, 11, 24, 0.8); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .price-big { font-size: 1.8rem; font-weight: 800; color: var(--green); }
+  .bar-bg { background: rgba(255,255,255,0.08); height: 10px; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--violet)); transition: width 0.3s ease; }
+
+  .alert { padding: 10px 12px; border-radius: 10px; font-size: 0.86rem; margin-bottom: 8px; border-left: 4px solid; }
+  .alert.ok { background: rgba(16,185,129,0.12); border-color: var(--green); color: #a7f3d0; }
+  .alert.warn { background: rgba(245,158,11,0.14); border-color: var(--amber); color: #fde68a; }
+  .alert.err { background: rgba(239,68,68,0.15); border-color: var(--red); color: #fecaca; }
+
+  .chat-box { height: 320px; overflow-y: auto; background: rgba(5, 8, 18, 0.85); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 0.9rem; line-height: 1.45; }
+  .msg.bot { background: rgba(0,240,255,0.1); border: 1px solid rgba(0,240,255,0.25); align-self: flex-start; }
+  .msg.user { background: rgba(139,92,246,0.22); border: 1px solid rgba(139,92,246,0.4); align-self: flex-end; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip { font-size: 0.78rem; padding: 5px 10px; border-radius: 99px; background: rgba(139,92,246,0.15); border: 1px solid rgba(139,92,246,0.35); }
+  .chat-input { display: flex; gap: 8px; }
+  .chat-input input { flex: 1; cursor: text; }
+
+  .tag { display: inline-block; font-size: 0.74rem; padding: 2px 8px; border-radius: 6px; background: rgba(0,240,255,0.12); color: var(--cyan); margin-right: 4px; margin-bottom: 4px; }
+  .tag.red { background: rgba(239,68,68,0.15); color: #fca5a5; }
+  .tag.green { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+
+  .check-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.9rem; }
+  .check-item input { width: 17px; height: 17px; accent-color: var(--cyan); }
+
+  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--green); color: #04130d; font-weight: 700; padding: 10px 16px; border-radius: 10px; opacity: 0; pointer-events: none; transition: 0.25s; z-index: 99; }
+  .toast.show { opacity: 1; transform: translateY(-4px); }
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<header>
+  <div class="brand">⚡ TECHFORGE <span>GLOBAL</span> <span class="badge">v2.0 LIVE</span></div>
+  <div class="controls">
+    <select id="regionSelect" onchange="updateSettings()">
+      <option value="RON">🇷🇴 Romania (RON Lei)</option>
+      <option value="USD">🌍 Global (USD $)</option>
+      <option value="EUR">🇪🇺 Europe (EUR €)</option>
+    </select>
+    <button id="langBtn" onclick="toggleLang()">🌐 EN / RO</button>
+  </div>
+</header>
+
+<div class="nav-tabs">
+  <button class="active-tab" onclick="switchTab('builder', this)" data-en="🛠️ 12-Part PC & Monitor Builder" data-ro="🛠️ Configurator PC & Monitor (12 Piese)">🛠️ 12-Part PC & Monitor Builder</button>
+  <button onclick="switchTab('advisor', this)" data-en="🤖 Smart Tech AI Advisor" data-ro="🤖 Asistent AI Tech">🤖 Smart Tech AI Advisor</button>
+  <button onclick="switchTab('gear', this)" data-en="🔥 Prebuilts, Monitors & Phones" data-ro="🔥 PC-uri Gata Făcute, Monitoare & Telefoane">🔥 Prebuilts, Monitors & Phones</button>
+  <button onclick="switchTab('timeline', this)" data-en="📜 1981–2026+ Tech History" data-ro="📜 Istoria Tech 1981–2026+">📜 1981–2026+ Tech History</button>
+  <button onclick="switchTab('stores', this)" data-en="🛡️ Stores, Checklist & Savings" data-ro="🛡️ Magazine, Checklist & Economii">🛡️ Stores, Checklist & Savings</button>
+</div>
+
+<div class="container">
+
+  <!-- TAB 1: 12-PART BUILDER -->
+  <div id="tab-builder" class="section active">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <div>
+          <h1 data-en="Complete 12-Part PC + Monitor Builder" data-ro="Configurator Complet PC + Monitor (12 Piese)">Complete 12-Part PC + Monitor Builder</h1>
+          <p class="sub" data-en="Every essential hardware piece included—automatic socket/RAM checks, PSU wattage gauge & estimated 1080p FPS." data-ro="Include fiecare componentă esențială—verificare automată socket/RAM, consum sursă și FPS estimat.">Every essential hardware piece included—automatic socket/RAM checks, PSU wattage gauge & estimated 1080p FPS.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="primary" onclick="loadPreset('sweetspot')">⚡ Ryzen 5 5600 + RX 6600 Preset</button>
+          <button onclick="loadPreset('entry')">💸 Ultra-Budget Preset</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="part-row"><label>1. CPU (Processor)</label><select id="sel-cpu" onchange="recalcBuild()"></select></div>
+          <div class="part-row"><label>2. CPU Cooler</label><select id="sel-cooler" onchange="recalcBuild()"></select></div>
+          <div class="part-row"><label>3. Motherboard</label><select id="sel-mobo" onchange="recalcBuild()"></select></div>
+          <div class="part-row"><label>4. RAM (Dual-Channel Memory)</label><select id="sel-ram" onchange="recalcBuild()"></select></div>
+          <div class="part-row"><label>5. GPU (Graphics Card)</label><select id="sel-gpu" onchange="recalcBuild()"></select></div>
+          <div class="part-row"><label>6. NVMe M.2 SSD Storage</label><select id="sel-ssd" onchange="recalcBuild()"></select></div>
+        </div>
+        <div>
+          <div class="part-row"><label>7. Power Supply (PSU)</label><select id="sel-psu" onchange="recalcBuild()"></select></div>
+          <div class="part-row"><label>8. PC Case (Airflow / Dual-Chamber)</label><select id="sel-case" onchange="recalcBuild()"></select></div>
+          <div class="part-row"><label>9. Case Fans & Airflow</label><select id="sel-fans" onchange="recalcBuild()"></select></div>
+          <div class="part-row"><label>10. Thermal Paste & Wi-Fi Extras</label><select id="sel-extra" onchange="recalcBuild()"></select></div>
+          <div class="part-row"><label>11. High-Hz Gaming Monitor</label><select id="sel-mon" onchange="recalcBuild()"></select></div>
+          <div class="part-row"><label>12. Peripherals (Mouse, Mech Keyboard, Headset)</label><select id="sel-peri" onchange="recalcBuild()"></select></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>📊 Live Build Summary & Compatibility</h2>
+        <div class="stat-box">
+          <div style="font-size:0.82rem; color:var(--muted);">Estimated Total Price (PC + Monitor + Gear)</div>
+          <div class="price-big" id="totalPrice">0 Lei</div>
+          <div style="font-size:0.82rem; color:var(--muted); margin-top:4px;" id="pcOnlyPrice">PC Tower Only: 0 Lei</div>
+        </div>
+        <div class="stat-box">
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem;">
+            <span>⚡ Estimated Load vs. PSU Capacity</span>
+            <span id="wattText">0W / 550W</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" id="wattBar" style="width:40%;"></div></div>
+        </div>
+        <div id="compatAlerts"></div>
+        <button class="primary" style="width:100%; margin-top:6px;" onclick="copyBuild()">📋 Copy Complete Shopping List</button>
+      </div>
+
+      <div class="card">
+        <h2>🎮 Estimated 1080p Gaming Performance</h2>
+        <div class="stat-box">
+          <div style="display:flex; justify-content:space-between; font-size:0.86rem;"><span>⛏️ Minecraft (Sodium / Competitive PvP)</span><strong id="fps-mc">240+ FPS</strong></div>
+          <div class="bar-bg"><div class="bar-fill" id="bar-mc" style="width:85%;"></div></div>
+        </div>
+        <div class="stat-box">
+          <div style="display:flex; justify-content:space-between; font-size:0.86rem;"><span>🔫 CS2 / Valorant (1080p Competitive)</span><strong id="fps-cs">260+ FPS</strong></div>
+          <div class="bar-bg"><div class="bar-fill" id="bar-cs" style="width:88%;"></div></div>
+        </div>
+        <div class="stat-box">
+          <div style="display:flex; justify-content:space-between; font-size:0.86rem;"><span>🪂 Fortnite (Performance Mode 1080p)</span><strong id="fps-fn">200+ FPS</strong></div>
+          <div class="bar-bg"><div class="bar-fill" id="bar-fn" style="width:78%;"></div></div>
+        </div>
+        <div class="stat-box">
+          <div style="display:flex; justify-content:space-between; font-size:0.86rem;"><span>🌆 Cyberpunk 2077 / AAA (1080p High)</span><strong id="fps-aaa">75 FPS</strong></div>
+          <div class="bar-bg"><div class="bar-fill" id="bar-aaa" style="width:55%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: SMART TECH AI ADVISOR -->
+  <div id="tab-advisor" class="section">
+    <div class="card">
+      <h2>🤖 Smart Tech AI Advisor (Instant Hardware & Budget Recommendations)</h2>
+      <p class="sub">Ask for any budget in Lei/USD/EUR, 260Hz monitor advice, safe OLX used GPU steps, or 120Hz budget phones.</p>
+      <div class="chips">
+        <button class="chip" onclick="askPreset('Best gaming PC around 2500 lei')">💻 Best PC ~2500 Lei</button>
+        <button class="chip" onclick="askPreset('Best 240Hz - 260Hz gaming monitor')">🖥️ 260Hz Monitor Setup</button>
+        <button class="chip" onclick="askPreset('Best 120Hz budget phone under 800 lei')">📱 120Hz Phone &lt; 800 Lei</button>
+        <button class="chip" onclick="askPreset('Safe prebuilt PC warnings')">⚠️ Prebuilt Red Flags</button>
+        <button class="chip" onclick="askPreset('How to safely buy a used GPU on OLX')">🛡️ Safe OLX Used GPU</button>
+      </div>
+      <div class="chat-box" id="chatBox">
+        <div class="msg bot">👋 Welcome to <strong>TechForge Global AI</strong>! Ask me for a PC build by budget, monitor recommendations (180Hz/260Hz), best 120Hz budget smartphones, or safe second-hand GPU rules.</div>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="e.g., Best complete PC setup for 2600 lei..." onkeydown="if(event.key==='Enter') sendChat()">
+        <button class="primary" onclick="sendChat()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: PREBUILTS, MONITORS & PHONES -->
+  <div id="tab-gear" class="section">
+    <div class="card">
+      <h2>🖥️ High-Hz Monitors & Peripherals Guide</h2>
+      <div class="grid-3">
+        <div class="stat-box">
+          <span class="tag green">Sweet-Spot Esport</span>
+          <h3>23.8" 1080p 260Hz Fast IPS (e.g. Philips Evnia)</h3>
+          <p class="sub">Ultra-smooth 3.85ms frame time, 1ms/0.5ms overdrive, crisp colors. Always connect via <strong>DisplayPort</strong> and set 260Hz in Windows Display Settings!</p>
+        </div>
+        <div class="stat-box">
+          <span class="tag">Budget 180Hz</span>
+          <h3>24" 1080p 180Hz IPS (AOC / Koorui / ASUS)</h3>
+          <p class="sub">Huge upgrade over 60Hz/75Hz screens for Minecraft, CS2, and Fortnite without breaking the bank.</p>
+        </div>
+        <div class="stat-box">
+          <span class="tag">Peripherals Rule</span>
+          <h3>Lightweight Mouse + Mechanical Keyboard</h3>
+          <p class="sub">Aim for sub-65g wireless/wired mice (Logitech G305 / Attack Shark X3) + hot-swappable red/brown switch mechanical keyboards.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⚠️ Prebuilt PCs (`Gata Asamblate`) — What to Buy vs. Avoid</h2>
+      <div class="alert err"><strong>RED FLAG #1 (Single-Stick RAM):</strong> Avoid prebuilts with 1×8GB or 1×16GB RAM—single-channel cuts Ryzen gaming FPS by 15–25%. Always demand <strong>2×8GB or 2×16GB</strong>!</div>
+      <div class="alert warn"><strong>RED FLAG #2 (Bomb No-Name PSUs):</strong> Never buy a prebuilt that hides its PSU model behind "500W Bulk". Look for named <strong>80+ Bronze/Gold</strong> units (Seasonic, Corsair, MSI MAG, DeepCool PK-D).</div>
+      <div class="alert ok"><strong>GOOD PREBUILT SPEC TARGET:</strong> Ryzen 5 5500/5600 + RX 6600 or RTX 4060 + 16GB (2×8GB) DDR4 + 1TB NVMe SSD + Mesh Airflow Case.</div>
+    </div>
+
+    <div class="card">
+      <h2>📱 Best Value 120Hz+ Smartphones by Tier</h2>
+      <div class="grid-3" id="phoneGrid"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: 1981-2026+ TIMELINE -->
+  <div id="tab-timeline" class="section">
+    <div class="card">
+      <h2>📜 Complete Tech Evolution Timeline (1981 → 2026+)</h2>
+      <p class="sub">Click any decade to see how CPUs, GPUs, RAM, storage, monitors, and phones evolved from the first IBM PC to today.</p>
+      <div class="chips" id="eraButtons"></div>
+      <div id="eraDetail" class="stat-box" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- TAB 5: STORES, CHECKLIST & SAVINGS -->
+  <div id="tab-stores" class="section">
+    <div class="card">
+      <h2>🏪 Where to Secure Parts Safely (<span id="storeRegionLabel">Romania</span>)</h2>
+      <div class="grid-3" id="storeGrid"></div>
+      <div class="alert warn" style="margin-top:12px;">
+        <strong>🛡️ Safe Used GPU Checklist (OLX / Second-Hand):</strong> Only buy with <strong>Livrare cu Verificare</strong>, ask for a timestamped video running <strong>FurMark + GPU-Z</strong> showing temps under 78°C, and inspect PCIe gold pins & warranty stickers.
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>✅ First-Boot & Setup Checklist</h2>
+        <div id="bootChecklist"></div>
+      </div>
+
+      <div class="card">
+        <h2>💰 Personal Tech Savings Tracker</h2>
+        <p class="sub">Saved locally in your browser—track cash toward your PC case, GPU, or full setup.</p>
+        <div class="stat-box">
+          <div style="display:flex; justify-content:space-between; font-size:0.88rem;">
+            <span>Saved: <strong id="savedDisp">118 Lei</strong></span>
+            <span>Goal: <strong id="goalDisp">2,500 Lei</strong></span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" id="saveBar" style="width:5%;"></div></div>
+          <div style="font-size:0.82rem; color:var(--muted); margin-top:6px;" id="remDisp">Remaining: 2,382 Lei</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="number" id="addCashInput" placeholder="Amount (Lei)" style="width:130px; cursor:text;">
+          <button class="primary" onclick="addSavings(1)">+ Add</button>
+          <button onclick="addSavings(-1)">- Subtract</button>
+          <button onclick="resetSavings()">Reset (118)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">Copied to clipboard!</div>
+
+<script>
+const RATES = { RON: { sym: 'Lei', mult: 1 }, USD: { sym: '$', mult: 0.22 }, EUR: { sym: '€', mult: 0.201 } };
+let curRegion = 'RON';
+let curLang = 'EN';
+
+const PARTS = {
+  cpu: [
+    { name: 'AMD Ryzen 5 3600 (6C/12T AM4)', ron: 360, w: 65, sock: 'AM4', ddr: 'DDR4', score: 68 },
+    { name: 'AMD Ryzen 5 5500 (6C/12T AM4)', ron: 430, w: 65, sock: 'AM4', ddr: 'DDR4', score: 76 },
+    { name: 'AMD Ryzen 5 5600 (6C/12T AM4 — Best Value)', ron: 540, w: 65, sock: 'AM4', ddr: 'DDR4', score: 88 },
+    { name: 'Intel Core i5-12400F (6C/12T LGA1700)', ron: 560, w: 65, sock: 'LGA1700', ddr: 'DDR4', score: 89 },
+    { name: 'AMD Ryzen 5 7500F (6C/12T AM5 DDR5)', ron: 820, w: 65, sock: 'AM5', ddr: 'DDR5', score: 100 }
+  ],
+  cooler: [
+    { name: 'Included Box Stock Cooler', ron: 0, w: 2 },
+    { name: 'ID-Cooling SE-214-XT ARGB Tower Cooler', ron: 95, w: 5 },
+    { name: 'Thermalright Assassin X 120 Refined SE', ron: 110, w: 5 },
+    { name: '240mm ARGB Liquid AIO Cooler', ron: 290, w: 12 }
+  ],
+  mobo: [
+    { name: 'B450M mATX (AM4, DDR4, 1x M.2)', ron: 330, w: 25, sock: 'AM4', ddr: 'DDR4' },
+    { name: 'B550M mATX (AM4, DDR4, PCIe 4.0)', ron: 440, w: 30, sock: 'AM4', ddr: 'DDR4' },
+    { name: 'B550M Wi-Fi + Bluetooth mATX (AM4, DDR4)', ron: 530, w: 32, sock: 'AM4', ddr: 'DDR4' },
+    { name: 'B760M mATX (LGA1700, DDR4)', ron: 510, w: 30, sock: 'LGA1700', ddr: 'DDR4' },
+    { name: 'B650M Wi-Fi mATX (AM5, DDR5)', ron: 680, w: 35, sock: 'AM5', ddr: 'DDR5' }
+  ],
+  ram: [
+    { name: '16GB (2×8GB) DDR4 3200MHz CL16 Dual-Channel', ron: 175, w: 8, ddr: 'DDR4', dual: true },
+    { name: '32GB (2×16GB) DDR4 3600MHz CL18 Dual-Channel', ron: 310, w: 10, ddr: 'DDR4', dual: true },
+    { name: '8GB (1×8GB) DDR4 Single-Stick (Not Recommended)', ron: 95, w: 5, ddr: 'DDR4', dual: false },
+    { name: '32GB (2×16GB) DDR5 6000MHz CL30 Dual-Channel', ron: 540, w: 12, ddr: 'DDR5', dual: true }
+  ],
+  gpu: [
+    { name: 'Used RX 5700 XT 8GB (OLX Verified ~600 Lei)', ron: 600, w: 225, score: 84 },
+    { name: 'AMD Radeon RX 6600 8GB (Best Budget 1080p)', ron: 980, w: 132, score: 86 },
+    { name: 'AMD Radeon RX 6650 XT 8GB', ron: 1180, w: 176, score: 96 },
+    { name: 'NVIDIA GeForce RTX 4060 8GB (DLSS 3)', ron: 1480, w: 115, score: 102 },
+    { name: 'AMD Radeon RX 6700 XT 12GB (1080p/1440p Beast)', ron: 1450, w: 230, score: 115 }
+  ],
+  ssd: [
+    { name: '500GB NVMe M.2 PCIe 3.0/4.0 SSD', ron: 175, w: 5 },
+    { name: '1TB NVMe M.2 PCIe 4.0 SSD (3500–5000 MB/s)', ron: 290, w: 6 },
+    { name: '2TB NVMe M.2 PCIe 4.0 SSD', ron: 540, w: 7 }
+  ],
+  psu: [
+    { name: '550W 80+ Bronze (MSI MAG A550BN / DeepCool PK550D)', ron: 240, cap: 550 },
+    { name: '650W 80+ Bronze (MSI MAG A650BN / Seasonic B12)', ron: 295, cap: 650 },
+    { name: '750W 80+ Gold Modular (Future-Proof)', ron: 460, cap: 750 }
+  ],
+  case: [
+    { name: '1STPLAYER RT5-bk Black Dual-Chamber Panoramic', ron: 220, w: 0 },
+    { name: 'Montech Air 100 ARGB White/Black Mesh', ron: 280, w: 8 },
+    { name: 'DeepCool CC560 Mesh (4× LED Fans Included)', ron: 260, w: 8 }
+  ],
+  fans: [
+    { name: 'Use Case Included Fans (0 Extra)', ron: 0, w: 0 },
+    { name: '3× 120mm PWM ARGB Airflow Fan Pack', ron: 115, w: 9 },
+    { name: '5× 120mm Reverse + Exhaust ARGB Kit', ron: 175, w: 15 }
+  ],
+  extra: [
+    { name: 'Stock Pre-Applied Paste Only', ron: 0, w: 0 },
+    { name: 'Arctic MX-4 / MX-6 Thermal Paste Tube', ron: 32, w: 0 },
+    { name: 'Arctic MX-6 Paste + PCIe Wi-Fi 6 & Bluetooth Card', ron: 135, w: 5 }
+  ],
+  mon: [
+    { name: 'None (Use Current Monitor)', ron: 0, hz: 75 },
+    { name: '23.8" 1080p 180Hz Fast IPS Gaming Monitor', ron: 540, hz: 180 },
+    { name: '23.8" 1080p 260Hz Fast IPS White (Philips Evnia)', ron: 650, hz: 260 },
+    { name: '27" 1440p 180Hz Fast IPS QHD Monitor', ron: 950, hz: 180 }
+  ],
+  peri: [
+    { name: 'None (Use Current Mouse/Keyboard/Headset)', ron: 0 },
+    { name: 'Budget Esports Pack (Gaming Mouse + Mech Keyboard + Headset)', ron: 320 },
+    { name: 'Pro Wireless Lightweight Mouse + Hot-Swap Mech + XL Pad', ron: 520 }
+  ]
+};
+
+const ERAS = [
+  {
+    id: '1980s', title: '1981–1989: Birth of Home & IBM PCs',
+    cpu: 'Intel 8088 (4.77 MHz), Intel 286 & 386, MOS 6510 (Commodore 64)',
+    gpu: 'Monochrome MDA, CGA (4 colors), EGA (16 colors), early VGA (256 colors)',
+    mem: '64 KB – 4 MB RAM | 5.25" & 3.5" Floppy Disks (360 KB – 1.44 MB) | 10–40 MB HDDs',
+    mon: 'Heavy 12"–14" Green/Amber Monochrome & early Color CRT Monitors',
+    phone: 'Motorola DynaTAC 8000X (1983) — 1G brick phone, 30 min talk time, calls only'
+  },
+  {
+    id: '1990s', title: '1990–1999: 3D Acceleration & Windows 95/98',
+    cpu: 'Intel 486, Pentium (1993), Pentium II/III, AMD Athlon (first to hit 1 GHz)',
+    gpu: '3dfx Voodoo 1 & Voodoo 2, ATI Rage, NVIDIA GeForce 256 (1999 — first "GPU")',
+    mem: '16 MB – 256 MB SDRAM | CD-ROM (650 MB) | 500 MB – 20 GB IDE Hard Drives',
+    mon: '15"–17" Flat-Glass CRT Monitors (800×600 to 1024×768 @ 85Hz–100Hz)',
+    phone: 'Nokia 3210 / 5110 — 2G GSM pocket phones, SMS texting, Snake game'
+  },
+  {
+    id: '2000s', title: '2000–2009: Multi-Core CPUs, LCDs & First Smartphones',
+    cpu: 'Pentium 4, AMD Athlon 64 (first 64-bit), Intel Core 2 Duo & Core 2 Quad',
+    gpu: 'PCIe replaces AGP | NVIDIA GeForce 8800 GTX, ATI Radeon HD 4850/4870',
+    mem: '512 MB – 4 GB DDR & DDR2 RAM | 80 GB – 1 TB SATA HDDs | DVD-RW Drives',
+    mon: '17"–22" Thin 60Hz LCD Flatscreens replacing bulky CRT monitors',
+    phone: 'Symbian/BlackBerry era transitioning to iPhone (2007) & first Android (2008)'
+  },
+  {
+    id: '2010s', title: '2010–2019: NVMe SSDs & 144Hz–240Hz Esports Boom',
+    cpu: 'Intel Core i5-2500K/8400 & AMD Ryzen 1000–3000 (2017 multi-core revolution)',
+    gpu: 'NVIDIA GTX 970, GTX 1060, GTX 1080 Ti, RTX 2060 (first Ray Tracing) | RX 580',
+    mem: '8 GB – 16 GB DDR3/DDR4 | SATA & M.2 NVMe SSDs make Windows boot in seconds',
+    mon: '24" 1080p 144Hz & 240Hz TN/VA/IPS Esports Monitors become mainstream',
+    phone: '4G LTE bezelless smartphones, multi-cameras & first 90Hz–120Hz displays'
+  },
+  {
+    id: '2020s', title: '2020–2026+: AI Upscaling, 260Hz–540Hz & Budget Beasts',
+    cpu: 'AMD Ryzen 5 5600 / 5700X3D / Ryzen 7000–9000 (AM5) & Intel 12th–14th Gen',
+    gpu: 'AMD RX 6600 / 6700 XT / 7000–9000 & NVIDIA RTX 3000–5000 (DLSS/FSR Frame Gen)',
+    mem: '16 GB – 64 GB DDR4/DDR5 | Gen4/Gen5 NVMe SSDs (3,500–14,000 MB/s)',
+    mon: 'Affordable 1080p 240Hz–260Hz Fast IPS (Philips Evnia) & 1440p OLED displays',
+    phone: '5G phones with 120Hz displays & 5000mAh+ batteries even in budget tiers'
+  }
+];
+
+const PHONES = [
+  { tier: 'Under 750 Lei (~$165)', name: 'OPPO A6x / Redmi Note Entry (120Hz)', spec: '120Hz LCD/AMOLED, 5000mAh+ battery, smooth daily apps & casual games (Brawl Stars / Sideswipe).' },
+  { tier: '750–1,300 Lei (~$280)', name: 'CMF Phone 1 / Redmi Note 13 Pro 5G', spec: '120Hz AMOLED, Dimensity 7300 / Snapdragon 7s Gen 2, great cameras & fast charging.' },
+  { tier: '1,300–2,200 Lei (~$480)', name: 'POCO X6 Pro / Samsung Galaxy A55 5G', spec: 'Flagship-tier Dimensity 8300-Ultra or premium IP67 build, 120Hz AMOLED, heavy 3D gaming.' }
+];
+
+const CHECKLIST_ITEMS = [
+  'Plugged monitor DisplayPort cable into the GPU (bottom horizontal ports), NOT the motherboard!',
+  'Set Windows Display Settings -> Advanced Display to max Hz (180Hz / 260Hz) instead of default 60Hz.',
+  'Enabled XMP / DOCP in BIOS so RAM runs at full 3200MHz / 3600MHz / 6000MHz speed.',
+  'Installed official AMD Adrenalin or NVIDIA GeForce GPU drivers + Motherboard Chipset drivers.',
+  'Checked case fan airflow: front/side intake pulling cool air in, rear/top exhaust pushing hot air out.',
+  'Set monitor OSD Overdrive / SmartResponse to Fast/Normal (avoid extreme inverse ghosting).',
+  'Debloated new Android phone & enabled 120Hz refresh rate in Display settings.'
+];
+
+function fmt(ron) {
+  const r = RATES[curRegion];
+  const val = Math.round(ron * r.mult);
+  return curRegion === 'RON' ? `${val.toLocaleString()} ${r.sym}` : `${r.sym}${val.toLocaleString()}`;
+}
+
+function initSelects() {
+  Object.keys(PARTS).forEach(key => {
+    const sel = document.getElementById('sel-' + key);
+    sel.innerHTML = PARTS[key].map((p, i) => `<option value="${i}">${p.name} — ${fmt(p.ron)}</option>`).join('');
+  });
+  loadPreset('sweetspot', true);
+}
+
+function loadPreset(type, silent) {
+  const presets = {
+    sweetspot: { cpu: 2, cooler: 1, mobo: 1, ram: 0, gpu: 1, ssd: 1, psu: 1, case: 0, fans: 1, extra: 1, mon: 2, peri: 0 },
+    entry: { cpu: 0, cooler: 0, mobo: 0, ram: 0, gpu: 0, ssd: 0, psu: 0, case: 0, fans: 0, extra: 0, mon: 1, peri: 0 }
+  };
+  const p = presets[type];
+  Object.keys(p).forEach(k => document.getElementById('sel-' + k).value = p[k]);
+  recalcBuild();
+  if (!silent) showToast('Preset loaded!');
+}
+
+function recalcBuild() {
+  const get = k => PARTS[k][document.getElementById('sel-' + k).value];
+  const cpu = get('cpu'), cooler = get('cooler'), mobo = get('mobo'), ram = get('ram'),
+        gpu = get('gpu'), ssd = get('ssd'), psu = get('psu'), cas = get('case'),
+        fans = get('fans'), extra = get('extra'), mon = get('mon'), peri = get('peri');
+
+  const pcTotal = cpu.ron + cooler.ron + mobo.ron + ram.ron + gpu.ron + ssd.ron + psu.ron + cas.ron + fans.ron + extra.ron;
+  const grandTotal = pcTotal + mon.ron + peri.ron;
+
+  document.getElementById('totalPrice').textContent = fmt(grandTotal);
+  document.getElementById('pcOnlyPrice').textContent = `PC Tower Only: ${fmt(pcTotal)}`;
+
+  const totalW = cpu.w + cooler.w + mobo.w + ram.w + gpu.w + ssd.w + cas.w + fans.w + extra.w + 35;
+  const pct = Math.min(100, Math.round((totalW / psu.cap) * 100));
+  document.getElementById('wattText').textContent = `${totalW}W Est. Load / ${psu.cap}W PSU`;
+  const wBar = document.getElementById('wattBar');
+  wBar.style.width = pct + '%';
+  wBar.style.background = pct > 82 ? 'var(--red)' : 'linear-gradient(90deg, var(--cyan), var(--violet))';
+
+  const alerts = [];
+  if (cpu.sock !== mobo.sock) alerts.push(`<div class="alert err">❌ <strong>Socket Mismatch:</strong> ${cpu.name} (${cpu.sock}) will NOT fit ${mobo.name} (${mobo.sock})!</div>`);
+  if (mobo.ddr !== ram.ddr) alerts.push(`<div class="alert err">❌ <strong>RAM Mismatch:</strong> ${mobo.name} needs ${mobo.ddr}, but you selected ${ram.ddr}!</div>`);
+  if (!ram.dual) alerts.push(`<div class="alert warn">⚠️ <strong>Single-Stick RAM:</strong> Switch to 2×8GB or 2×16GB Dual-Channel for +15–25% higher gaming FPS!</div>`);
+  if (pct > 82) alerts.push(`<div class="alert warn">⚠️ <strong>Tight PSU Headroom:</strong> Upgrade to a 650W or 750W 80+ Bronze/Gold PSU for safer transient spikes.</div>`);
+  if (mon.hz >= 180) alerts.push(`<div class="alert ok">✅ <strong>${mon.hz}Hz Ready:</strong> Connect via <strong>DisplayPort</strong> to the GPU to unlock full ${mon.hz}Hz!</div>`);
+  if (alerts.length === 0) alerts.push(`<div class="alert ok">✅ <strong>100% Compatible Build:</strong> Socket (${cpu.sock}), ${ram.ddr} dual-channel RAM, and ${psu.cap}W PSU headroom look great!</div>`);
+  document.getElementById('compatAlerts').innerHTML = alerts.join('');
+
+  const pwr = (cpu.score * 0.45 + gpu.score * 0.55) * (ram.dual ? 1 : 0.82);
+  const mc = Math.round(pwr * 3.1), cs = Math.round(pwr * 3.3), fn = Math.round(pwr * 2.5), aaa = Math.round(pwr * 0.92);
+  document.getElementById('fps-mc').textContent = `${mc}+ FPS`;
+  document.getElementById('bar-mc').style.width = Math.min(100, Math.round(mc / 3.2)) + '%';
+  document.getElementById('fps-cs').textContent = `${cs}+ FPS`;
+  document.getElementById('bar-cs').style.width = Math.min(100, Math.round(cs / 3.4)) + '%';
+  document.getElementById('fps-fn').textContent = `${fn}+ FPS`;
+  document.getElementById('bar-fn').style.width = Math.min(100, Math.round(fn / 2.6)) + '%';
+  document.getElementById('fps-aaa').textContent = `${aaa} FPS`;
+  document.getElementById('bar-aaa').style.width = Math.min(100, Math.round(aaa / 1.2)) + '%';
+}
+
+function copyBuild() {
+  const lines = ['⚡ TECHFORGE GLOBAL — COMPLETE BUILD LIST ⚡'];
+  Object.keys(PARTS).forEach(k => {
+    const p = PARTS[k][document.getElementById('sel-' + k).value];
+    lines.push(`• ${k.toUpperCase()}: ${p.name} (${fmt(p.ron)})`);
+  });
+  lines.push(`TOTAL: ${document.getElementById('totalPrice').textContent}`);
+  navigator.clipboard.writeText(lines.join('
+')).then(() => showToast('📋 Complete shopping list copied!'));
+}
+
+function askPreset(q) {
+  document.getElementById('chatInput').value = q;
+  sendChat();
+}
+
+function sendChat() {
+  const inp = document.getElementById('chatInput');
+  const q = inp.value.trim();
+  if (!q) return;
+  const box = document.getElementById('chatBox');
+  box.innerHTML += `<div class="msg user">${q}</div>`;
+  inp.value = '';
+
+  const low = q.toLowerCase();
+  let reply = '';
+  if (low.includes('olx') || low.includes('used') || low.includes('second')) {
+    reply = `🛡️ <strong>Safe Used GPU Protocol:</strong><br>1. Always order via <strong>OLX Livrare cu Verificare</strong>.<br>2. Ask seller for a timestamped video running <strong>FurMark + GPU-Z</strong> (check temps &lt; 78°C &amp; real VRAM).<br>3. Best used value: <strong>RX 5700 XT (~600 Lei)</strong> or <strong>RX 6600 (~700–800 Lei)</strong>.`;
+  } else if (low.includes('phone') || low.includes('telefon') || low.includes('120hz')) {
+    reply = `📱 <strong>Best Budget 120Hz+ Phones:</strong><br>• <strong>Under 750 Lei:</strong> OPPO A6x / Redmi Note Entry (120Hz screen + 5000mAh+ battery).<br>• <strong>~1,000–1,300 Lei:</strong> CMF Phone 1 or Redmi Note 13 Pro 5G (120Hz AMOLED).<br>• <strong>~1,500–2,000 Lei:</strong> POCO X6 Pro (flagship-level gaming chip).`;
+  } else if (low.includes('monitor') || low.includes('260') || low.includes('240') || low.includes('hz')) {
+    reply = `🖥️ <strong>High-Hz Monitor Guide:</strong><br>• Go for a <strong>23.8" 1080p 180Hz–260Hz Fast IPS</strong> panel (like Philips Evnia 260Hz at ~650 Lei).<br>• Use the included <strong>DisplayPort</strong> cable into your GPU and unlock 260Hz in <em>Windows Display Settings -&gt; Advanced Display</em>!`;
+  } else if (low.includes('prebuilt') || low.includes('gata') || low.includes('flag')) {
+    reply = `⚠️ <strong>Prebuilt PC Checklist:</strong><br>1. Reject single-stick 1×8GB RAM (insist on <strong>2×8GB Dual-Channel</strong>).<br>2. Avoid unbranded bulk PSUs.<br>3. Target <strong>Ryzen 5 5500/5600 + RX 6600 + 1TB NVMe</strong> around 2,500–2,900 Lei.`;
+  } else {
+    reply = `💻 <strong>Best Price-to-Performance Sweet-Spot Build (~2,500–2,700 Lei):</strong><br>• <strong>CPU:</strong> Ryzen 5 5600 (~540 Lei) + B550M Motherboard (~440 Lei)<br>• <strong>GPU:</strong> Radeon RX 6600 8GB (~980 Lei new / ~750 Lei used)<br>• <strong>RAM &amp; SSD:</strong> 16GB (2×8GB) DDR4 3200MHz + 1TB NVMe SSD<br>• <strong>Case &amp; PSU:</strong> 1STPLAYER RT5-bk (~220 Lei) + 650W 80+ Bronze PSU (~295 Lei).<br>👉 Switch to the <strong>12-Part Builder</strong> tab to customize every part!`;
+  }
+  box.innerHTML += `<div class="msg bot">${reply}</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+
+function renderStaticContent() {
+  document.getElementById('phoneGrid').innerHTML = PHONES.map(p => `
+    <div class="stat-box"><span class="tag green">${p.tier}</span><h3>${p.name}</h3><p class="sub">${p.spec}</p></div>
+  `).join('');
+
+  document.getElementById('eraButtons').innerHTML = ERAS.map((e, i) => `
+    <button class="chip" onclick="showEra(${i})">${e.id}</button>
+  `).join('');
+  showEra(0);
+
+  document.getElementById('bootChecklist').innerHTML = CHECKLIST_ITEMS.map((item, i) => `
+    <label class="check-item"><input type="checkbox" id="chk-${i}" onchange="saveChecks()"> <span>${item}</span></label>
+  `).join('');
+  const savedChk = JSON.parse(localStorage.getItem('tf_checks') || '{}');
+  Object.keys(savedChk).forEach(id => { const el = document.getElementById(id); if (el) el.checked = savedChk[id]; });
+
+  renderStores();
+  renderSavings();
+}
+
+function showEra(idx) {
+  const e = ERAS[idx];
+  document.getElementById('eraDetail').innerHTML = `
+    <h3>${e.title}</h3>
+    <p style="margin:6px 0; font-size:0.9rem;"><strong>🧠 CPUs:</strong> ${e.cpu}</p>
+    <p style="margin:6px 0; font-size:0.9rem;"><strong>🎮 Graphics / GPUs:</strong> ${e.gpu}</p>
+    <p style="margin:6px 0; font-size:0.9rem;"><strong>💾 Memory &amp; Storage:</strong> ${e.mem}</p>
+    <p style="margin:6px 0; font-size:0.9rem;"><strong>🖥️ Monitors:</strong> ${e.mon}</p>
+    <p style="margin:6px 0; font-size:0.9rem;"><strong>📱 Phones:</strong> ${e.phone}</p>
+  `;
+}
+
+function renderStores() {
+  const roStores = [
+    { name: 'PC Garage', desc: 'Best selection of PC components, cases (1STPLAYER), PSUs & filter tools in Romania.' },
+    { name: 'eMAG', desc: 'Fast Easybox delivery, 30-day Genius returns & frequent component/monitor promos.' },
+    { name: 'Altex / Media Galaxy', desc: 'Great local pickup & promos on gaming monitors (Philips Evnia) & smartphones.' },
+    { name: 'Vexio & ForIT', desc: 'Often lowest prices on CPUs, B550 motherboards, DDR4 RAM & NVMe SSDs.' }
+  ];
+  const glStores = [
+    { name: 'Amazon (US / DE / UK)', desc: 'Fast shipping, easy 30-day returns & frequent deals on Ryzen CPUs, SSDs & monitors.' },
+    { name: 'Newegg', desc: 'Huge PC hardware catalog, combo deals & detailed component filters.' },
+    { name: 'PCPartPicker', desc: 'Global price tracker & parametric build list comparison across retailers.' }
+  ];
+  const list = curRegion === 'RON' ? roStores : glStores;
+  document.getElementById('storeRegionLabel').textContent = curRegion === 'RON' ? 'Romania' : 'Global';
+  document.getElementById('storeGrid').innerHTML = list.map(s => `
+    <div class="stat-box"><h3>🏪 ${s.name}</h3><p class="sub">${s.desc}</p></div>
+  `).join('');
+}
+
+function saveChecks() {
+  const data = {};
+  CHECKLIST_ITEMS.forEach((_, i) => data['chk-' + i] = document.getElementById('chk-' + i).checked);
+  localStorage.setItem('tf_checks', JSON.stringify(data));
+}
+
+function renderSavings() {
+  const saved = Number(localStorage.getItem('tf_saved') ?? 118);
+  const goal = 2500;
+  const pct = Math.min(100, Math.round((saved / goal) * 100));
+  document.getElementById('savedDisp').textContent = fmt(saved);
+  document.getElementById('goalDisp').textContent = fmt(goal);
+  document.getElementById('remDisp').textContent = `Remaining: ${fmt(Math.max(0, goal - saved))} (${pct}%)`;
+  document.getElementById('saveBar').style.width = pct + '%';
+}
+
+function addSavings(sign) {
+  const val = Number(document.getElementById('addCashInput').value || 0);
+  if (!val) return;
+  const cur = Number(localStorage.getItem('tf_saved') ?? 118);
+  localStorage.setItem('tf_saved', Math.max(0, cur + sign * val));
+  document.getElementById('addCashInput').value = '';
+  renderSavings();
+  showToast('Savings updated!');
+}
+
+function resetSavings() {
+  localStorage.setItem('tf_saved', 118);
+  renderSavings();
+  showToast('Reset to 118 Lei!');
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active-tab'));
+  btn.classList.add('active-tab');
+}
+
+function updateSettings() {
+  curRegion = document.getElementById('regionSelect').value;
+  const savedIdx = {};
+  Object.keys(PARTS).forEach(k => savedIdx[k] = document.getElementById('sel-' + k).value);
+  initSelects();
+  Object.keys(savedIdx).forEach(k => document.getElementById('sel-' + k).value = savedIdx[k]);
+  recalcBuild();
+  renderStores();
+  renderSavings();
+}
+
+function toggleLang() {
+  curLang = curLang === 'EN' ? 'RO' : 'EN';
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = curLang === 'EN' ? el.getAttribute('data-en') : el.getAttribute('data-ro');
+  });
+  showToast(curLang === 'RO' ? 'Limba: Română 🇷🇴' : 'Language: English 🌐');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+initSelects();
+renderStaticContent();
+</script>
+</body>
+</html>
